@@ -1,0 +1,429 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROBUNGEE — Подбор оборудования · тест 2.13</title><style>
+:root{--navy:#071b31;--ink:#102c46;--cyan:#00b8d1;--blue:#007ba7;--muted:#56718a;--line:#d8e6ee;--paper:#fff;--bg:#f4f8fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}header{background:linear-gradient(115deg,#04192e,#103e61);color:white;padding:23px max(20px,calc((100vw - 1180px)/2))}header .logo{font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1px}header .logo span{color:#32d8e8}header p{margin:5px 0 0;color:#cde1eb}.container{max-width:1220px;margin:auto;padding:18px 20px 60px}.stepbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}.step{border:1px solid var(--line);background:white;border-radius:12px;padding:12px 15px;color:var(--ink);font-weight:700}.step.active{background:#007ea9;color:white;border-color:#007ea9}.panel{display:none}.panel.active{display:block}.layout{display:grid;grid-template-columns:minmax(290px,1fr) minmax(330px,1fr);align-items:start;gap:16px}.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 9px #0d35530a;border-radius:17px;padding:20px;margin-bottom:15px}.card h2{font-size:21px;margin:0 0 7px}.card h3{font-size:16px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field{padding:13px 0;border-bottom:1px solid #edf2f5}.field:last-child{border:0}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.label{font-weight:700;font-size:14px}.var{display:inline-block;background:#e7f7fa;color:#00738b;border:1px solid #c8eaf0;border-radius:7px;font:700 12px Arial;padding:3px 7px;margin-right:6px}.values{display:flex;align-items:center;gap:8px}.values input[type=number]{width:87px;text-align:right;padding:8px 9px;border:1px solid #a7c3d5;border-radius:9px;background:white;color:var(--ink);font-weight:700}.unit{font-size:12px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--cyan)}.field small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.toggleline{display:flex;gap:9px;align-items:center;margin:10px 0}.choice{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:12px;border:1px solid var(--line);margin:8px 0;cursor:pointer}.choice:has(input:checked){border-color:#00a9cc;background:#eafaff}.choice b{display:block}.choice small{color:var(--muted)}.primary{background:#007ea9;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:800}.secondary{background:white;border:1px solid #9fc6d8;color:var(--ink);border-radius:10px;padding:12px 18px;font-weight:700}.buttons{display:flex;gap:10px;flex-wrap:wrap}.note{border-left:3px solid #d7a341;background:#fff9ed;padding:12px;border-radius:6px;color:#76541e;font-size:13px}.info{background:#eef9fc;border:1px solid #d1ebf4;border-radius:11px;padding:13px;font-size:13px;color:#33566d}.diagram{background:linear-gradient(180deg,#fcfeff,#f0f9fc);border-radius:13px;border:1px solid var(--line);padding:12px}.diagram svg{width:100%;max-height:395px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.legend div,.metric{background:#eff8fb;border-radius:10px;padding:10px}.legend b{color:#007ea9}.legend small{color:var(--muted);display:block}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.option{border:1px solid var(--line);padding:16px;border-radius:13px;background:#fff}.option strong{display:block;color:#007b9f;font-size:18px;margin:5px 0}.option p{font-size:13px;color:#385771}.tag{font-size:11px;font-weight:800;display:inline-block;background:#e8f6fa;padding:5px 8px;border-radius:20px;color:#006d8b}.sectionlabel{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#0c7f9e}.report{white-space:pre-wrap;background:#f5fafc;border:1px solid var(--line);padding:18px;border-radius:12px;font-size:13px;line-height:1.7}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.metric small{display:block;color:var(--muted)}.metric b{font-size:19px;color:#007da5}.hidden{display:none!important}footer{font-size:12px;color:var(--muted);padding:14px 0}@media(max-width:780px){.layout,.options{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.legend{grid-template-columns:1fr}.card{padding:15px}.container{padding:12px}.step{font-size:13px;padding:10px}}
+
+/* 2.5: понятный выбор, схема подвеса, предварительный план */
+.option{transition:border-color .15s,background .15s}.option.selected{border:2px solid #00acc9;background:#f0fbfe}.option:hover,.pick:hover{border-color:#00a7c7}
+.pick{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 14px;border:1px solid var(--line);background:white;border-radius:12px;cursor:pointer;margin:9px 0}.pick[aria-pressed="true"]{border:2px solid #00a6c2;background:#eafaff}.pick .dot{width:17px;height:17px;flex:none;border:2px solid #7faabc;border-radius:50%}.pick[aria-pressed="true"] .dot{border:5px solid #007da5}.pick strong{display:block}.pick small{display:block;color:var(--muted);line-height:1.4}
+.technical{border:1px solid #d7e6ed;border-radius:12px;padding:14px;background:#f7fbfd}.tech-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e0edf3}.tech-row:last-child{border:0}.tech-row b{color:#007b9f;text-align:right}.two-plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,1fr);gap:16px;align-items:start}.plan-svg,.rig-svg{width:100%;height:auto;display:block}.summary .metric{min-width:0}.report{max-height:none}.option strong{font-size:17px}.muted{color:var(--muted);font-size:12px}.plan-info{font-size:12px;color:#547389;line-height:1.55}.check{background:#fff7e8;border-left:3px solid #d8a145;border-radius:9px;padding:12px;font-size:12px;color:#77501f}
+@media(max-width:780px){.two-plans{grid-template-columns:1fr}}@media print{header,.stepbar,.buttons,footer{display:none!important}.panel{display:none!important}#report{display:block!important}.container{max-width:none}.report{white-space:pre-wrap}.card{box-shadow:none;break-inside:avoid}}
+
+.auto-hint{font-size:12px;background:#eaf7fb;color:#17617b;border:1px solid #d3edf4;padding:10px 12px;border-radius:10px;margin:12px 0}
+.auto-hint strong{color:#006f98}
+.length-panel{padding:16px;background:#eef9fc;border:1px solid #b8e3ef;border-radius:14px;margin:12px 0}
+.length-panel .length-number{font-size:27px;font-weight:850;color:#007ca4;margin:4px 0}
+.length-panel small{font-size:12px;color:#496b80;display:block}
+.length-panel .length-note{font-size:12px;color:#4e6e80;margin:8px 0 0}
+.length-panel input[type=number]{width:110px;padding:9px;border-radius:9px;border:1px solid #9cc9d9;font-size:16px;font-weight:750;color:#087c9e}
+.length-panel .length-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
+@media print{.auto-hint{border:1px solid #c2dae4}}
+
+.capacity-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}.capacity-strip>div{padding:12px 10px;border:1px solid #d6e8f0;background:#eff8fc;border-radius:10px}.capacity-strip small{display:block;font-size:11px;color:#536f85}.capacity-strip b{display:block;font-size:20px;color:#007da5;margin-top:4px}.capacity-strip b.warn{color:#a75d21}.capacity-strip b.ok{color:#007b71}.planning-settings{border:1px solid #cde6ef;background:#f0fafd;border-radius:11px;padding:13px;margin:10px 0}.planning-settings>b{font-size:14px}.sliderline{display:flex;align-items:center;gap:11px}.sliderline input[type=range]{flex:1;min-width:0;accent-color:#00a6c5}.sliderline input[type=number]{width:77px;max-width:77px;border:1px solid #b0d1df;padding:7px;border-radius:8px}.capnote{font-size:12px;color:#527087;margin:9px 0}.floor-legend{font-size:11px;color:#536f85}
+@media(max-width:570px){.capacity-strip{grid-template-columns:1fr}.capacity-strip b{font-size:17px}}
+
+/* 2.8 · последовательные понятные блоки */
+.pb28-column{display:grid;grid-template-columns:1fr;gap:15px;max-width:1060px;margin:auto}
+.pb28-column .card{margin:0}
+.pb28-description{font-size:13px;color:#4b687f;line-height:1.55}
+.pb28-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pb28-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pb28-strappanel{display:grid;grid-template-columns:minmax(230px,1fr) minmax(250px,1fr);gap:16px}
+.pb28-color-group{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.pb28-swatch{display:flex;align-items:center;gap:8px;border:1px solid #b8d6e5;background:white;border-radius:10px;padding:9px 12px;color:#153550;cursor:pointer}
+.pb28-swatch[aria-pressed="true"]{border:2px solid #007fa9;background:#e9faff;font-weight:800}
+.pb28-dot{height:16px;width:16px;display:inline-block;border-radius:50%;border:1px solid #8097a5;flex-shrink:0}
+.pb28-simple-report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pb28-simple-report>div{border:1px solid #d9eaf0;background:#f0f9fc;border-radius:11px;padding:12px}
+.pb28-simple-report small{display:block;font-size:12px;color:#557189}
+.pb28-simple-report b{display:block;font-size:21px;color:#007fa5}
+.pb28-rig-svg{display:block;width:100%;height:auto;max-height:none!important;}
+.pb28-rig-wrap{max-width:900px;margin:auto}
+.pb28-safety{background:#fff8e9;border-left:4px solid #ca9130;border-radius:9px;padding:12px 14px;color:#6d501e;font-size:13px}
+.pb28-next{max-width:1060px;margin:15px auto 0}
+.pb28-unverified{font-size:12px;color:#5b7181;margin:9px 0}
+@media(max-width:740px){.pb28-option-grid,.pb28-choice,.pb28-strappanel,.pb28-simple-report{grid-template-columns:1fr}}
+
+/* PROBUNGEE 2.9: dual-handle range controls */
+.dual-field{padding:18px 0 20px;border-bottom:1px solid #edf2f5}
+.dual-field:last-child{border-bottom:0}
+.dual-heading{font-size:15px;font-weight:800;color:#092f49;margin-bottom:12px}
+.dual-values{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dual-control label{display:block;font-size:12px;color:#4f7085;margin-bottom:5px}
+.dual-value-row{display:flex;align-items:center;gap:6px}
+.dual-control input[type=number]{width:100%;min-width:0;border:1px solid #a7c3d5;border-radius:9px;padding:9px;color:#102f49;text-align:center;font-weight:800;background:white;font:inherit}
+.dual-unit{font-size:12px;color:#587389}
+.dual-range{height:55px;position:relative;margin:6px 6px 0;touch-action:none;user-select:none}
+.dual-track{height:7px;border-radius:999px;position:absolute;top:24px;left:0;right:0;background:#d5e1e8}
+.dual-fill{position:absolute;top:24px;height:7px;border-radius:999px;background:#02b4cc}
+.dual-thumb{position:absolute;top:13px;height:28px;width:28px;border-radius:50%;background:white;border:5px solid #00a7c3;box-shadow:0 1px 5px #163c5c42;transform:translateX(-50%);cursor:grab;touch-action:none;z-index:2}
+.dual-thumb:focus-visible{outline:3px solid #ffb74d;outline-offset:2px}
+.dual-thumb:active{cursor:grabbing;background:#e7fafe}
+.dual-boundaries{display:flex;justify-content:space-between;font-size:11px;color:#587389;padding:0 4px}
+.dual-hint{font-size:12px;color:#4e6b80;margin-top:10px}
+@media(max-width:480px){.dual-values{gap:8px}.dual-thumb{width:30px;height:30px}}
+
+/* 2.11: понятная заявка и эскиз точек */
+.plan-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.plan-tools button{border:1px solid #a6cbdc;color:#07577a;background:white;border-radius:9px;padding:9px 12px;font-weight:700}
+.plan-tools button[aria-pressed=true]{background:#e7f8fc;border-color:#00afc7}
+.plan-advice{background:#edf9fd;border-left:3px solid #02a8c6;padding:12px;border-radius:9px;margin:12px 0;font-size:13px}
+.plan-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.plan-stats>div{padding:9px 12px;background:#f0f8fc;border:1px solid #d7e8f0;border-radius:9px}
+.plan-stats small{display:block;color:#527085;font-size:11px}.plan-stats b{display:block;color:#0a769e;font-size:18px}
+.plan-svg .anchor-point{cursor:grab;touch-action:none}.plan-svg .anchor-point:active{cursor:grabbing}
+.plan-svg .plan-conflict{fill:#c45c32;stroke:#8d3022}
+.report-client{white-space:pre-wrap;background:#f4fafc;border:1px solid #d8e8ef;border-radius:12px;padding:15px;font-size:13px;line-height:1.65}
+@media(max-width:600px){.plan-stats{grid-template-columns:1fr}}
+
+.motion-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.motion-card{border:1px solid #d8e6ee;border-radius:12px;background:#f4fbff;padding:13px}.motion-card h3{margin:0 0 9px;font-size:16px}.motion-card svg{display:block;max-width:100%;width:100%;height:auto}.motion-note{font-size:12px;color:#536d81;line-height:1.5}.motion-metric{display:flex;justify-content:space-between;gap:7px;padding:6px 0;border-bottom:1px solid #d9ebf3;font-size:13px}.motion-metric b{color:#007ba7}.motion-input{width:100%;max-width:120px;padding:8px 9px;border:1px solid #a7cbdc;border-radius:8px}.motion-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.motion-controls input[type=range]{flex:1;min-width:150px;accent-color:#00b8d1}.motion-flag{display:inline-block;background:#eef8fa;border:1px solid #cbe3e9;border-radius:8px;padding:8px;font-size:12px}.motion-unverified{background:#fff8e8;border-left:3px solid #d09c42;border-radius:7px;padding:10px;font-size:12px;color:#70551b;margin:10px 0}@media(max-width:750px){.motion-grid{grid-template-columns:1fr}}
+</style></head><body><header><div class="logo">PRO<span>BUNGEE</span></div><p>Подбор оборудования для студии · упрощённый подбор · версия 2.11</p></header><main class="container"><div class="stepbar" role="tablist"><button type="button" class="step active" data-step="hall">01 · Ваш зал</button><button type="button" class="step" data-step="people">02 · Ваши клиенты</button><button type="button" class="step" data-step="result">03 · Предложения PROBUNGEE</button><button type="button" class="step" data-step="report">04 · Итоговая заявка</button></div>
+<section id="hall" class="panel active"><div class="layout"><div><div class="card"><h2>Расскажите о вашем зале</h2><p class="sub">Только то, что вы знаете. Технические размеры оборудования PROBUNGEE подставит самостоятельно.</p><div id="hallFields"></div><div class="planning-settings"><b>Дополнительный зазор для планировки</b><p class="sub">Для предварительной схемы можно добавить расстояние между условными зонами движения. 0 см означает, что зоны лишь соприкасаются. Это не норматив безопасности.</p><div class="sliderline"><input id="extraGapRange" type="range" min="0" max="150" step="5" value="50"><input id="extraGap" type="number" min="0" max="150" step="1" value="50" aria-label="Дополнительный зазор между зонами, см"><span>см</span></div></div><label class="toggleline"><input id="obstacles" type="checkbox"> Есть колонны, зеркала, окна или другие препятствия рядом с зоной занятий</label><div class="info">Укажите высоту от пола до потолка. Если потолочный анкер будет расположен ниже, PROBUNGEE уточнит фактическую монтажную высоту перед изготовлением.</div></div><div class="buttons"><button class="primary" data-next="people">Далее · Ваши клиенты</button></div></div><div class="card"><h3>Схема помещения</h3><div class="diagram" id="hallFloorPlan" aria-label="Эскиз с точками крепления"></div><div class="legend"><div><small>Высота потолка H</small><b id="hallHView">2,62 м</b></div><div><small>Площадь S</small><b id="areaView">48 м²</b></div></div><p class="sub" style="margin-top:13px">Схема расположения и предварительная вместимость рассчитываются по измеренному примеру вылета спортсмена. Для безопасного проекта необходима проверка радиуса движения.</p></div></div></section>
+<section id="people" class="panel"><div class="layout"><div><div class="card"><h2>Кто будет заниматься?</h2><p class="sub">Укажите диапазоны на двух ползунках: левый бегунок — минимум, правый — максимум. Точные значения можно вводить в поля над каждым ползунком.</p><div id="peopleFields"></div><div class="info">Диапазоны помогают сформировать запрос производителю. Они <b>не определяют автоматически</b> разрешённую нагрузку или количество жил для прыжков.</div></div><div class="buttons"><button class="secondary" data-next="hall">Назад</button><button class="primary" data-next="result">Посмотреть варианты PROBUNGEE</button></div></div><div class="card"><h3>Параметры ваших клиентов</h3><div class="diagram"><svg viewBox="0 0 450 325" aria-label="Условная схема роста спортсмена"><line x1="35" y1="290" x2="420" y2="290" stroke="#6b90a9" stroke-width="3"/><g fill="none" stroke="#1b6789" stroke-width="11" stroke-linecap="round"><circle cx="225" cy="65" r="28" fill="#d8f2f8" stroke-width="4"/><path d="M225 103 V200 M225 137 L176 185 M225 137 L274 185 M225 200 L193 278 M225 200 L257 278"/></g><line x1="95" y1="36" x2="95" y2="286" stroke="#00a9c6" stroke-width="2"/><text x="110" y="55" fill="#007b9d" font-size="14" font-weight="700">T = <tspan id="peopleT">150–180</tspan> см</text><text x="110" y="85" fill="#007b9d" font-size="14" font-weight="700">M = <tspan id="peopleM">45–90</tspan> кг</text><text x="227" y="314" text-anchor="middle" fill="#57738a" font-size="12">Параметры клиентов для подбора</text></svg></div></div></div></section>
+<section id="result" class="panel">
+<div class="pb28-column">
+<div class="card"><span class="sectionlabel">PROBUNGEE · индивидуальная комплектация</span><h2>Подбираем оборудование для вашего зала</h2><p class="sub">Показываем реальные образцы и расчётную геометрию. Выбранные параметры автоматически появятся на крупной схеме и в заявке.</p><div class="summary"><div class="metric"><small>Высота потолка · H</small><b id="resH">—</b></div><div class="metric"><small>Рост клиентов · T</small><b id="resT">—</b></div><div class="metric"><small>Масса клиентов · M</small><b id="resM">—</b></div></div><div class="auto-hint" id="autoRopeHint" aria-live="polite"></div></div>
+<div class="card"><h2>01. Выберите конструкцию троса</h2><p class="pb28-description">Для низких потолков сначала показываем компактный вариант на сварных кольцах. Для других залов — трос со строповыми петлями. Можно выбрать вручную.</p>
+<div class="pb28-option-grid" id="ropeChoices"><div class="option" id="ropeRingCard"><span class="tag">Компактная конструкция</span><h3>Трос на сварных металлических кольцах</h3><strong>Ø 5 см внутри · Ø 7 см снаружи</strong><p>Контрольный образец: резиновая часть 80 см, готовая сборка 109 см с двумя карабинами. Для другой длины нужен замер готового изделия.</p><p>Подходит для рассмотрения в залах, где необходимо уменьшить габариты подвеса; пригодность требует проверки.</p><button type="button" class="secondary" id="ropeRingButton">Выбрать кольца</button></div>
+<div class="option" id="ropeLoopCard"><span class="tag">Стандартное исполнение</span><h3>Трос со строповыми петлями</h3><strong>90 см резины · 140 см в сборе</strong><p>Резина 90 см + верхняя петля 15 см + нижняя петля 15 см + два карабина по 10 см.</p><p>Масса и число жил подбираются после проверки эксплуатационных характеристик, а не по одному размеру потолка.</p><button type="button" class="secondary" id="ropeLoopButton">Выбрать петли</button></div></div></div>
+<div class="card" id="strandProposalCard">
+  <span class="sectionlabel">PROBUNGEE · предварительная комплектация</span>
+  <h2>Предложение по количеству эластичных жил</h2>
+  <p class="sub">Мы учитываем введённые параметры студии и посетителей и предлагаем конфигурацию для согласования с производителем.</p>
+  <div class="length-panel">
+    <small>N · Предварительно выбранное количество жил</small>
+    <div class="length-number" id="autoStrands">—</div>
+    <small id="autoStrandsNote">Подбор выполняется автоматически.</small>
+  </div>
+  <div class="pb28-description" style="margin-top:10px">Это предварительная производственная комплектация, а не подтверждённая допустимая нагрузка. Окончательный подбор — после проверки характеристик всей подвесной системы.</div>
+</div>
+<div class="card"><h2>02. Выберите вертлюг</h2><p class="pb28-description">Вертлюг помогает препятствовать закручиванию троса вокруг оси. Разница — в механизме, работе при вращении и монтажной длине.</p><div class="pb28-choice"><button type="button" class="pick" id="bearingPick" aria-pressed="true"><span class="dot"></span><span><strong>Подшипниковый альпинистский</strong><small>Предназначен для вращения под нагрузкой в пределах паспорта изделия. Длина всей связки «карабин + вертлюг + карабин» — 25 см.</small></span></button><button type="button" class="pick" id="standardPick" aria-pressed="false"><span class="dot"></span><span><strong>Стандартный металлический</strong><small>Позволяет разгружать скручивание, характеристики нужно проверять по паспорту. Длина связки с двумя карабинами — 28,5 см.</small></span></button></div></div>
+<div class="card"><h2>03. Регулировочная стропа PROBUNGEE</h2><p class="sub">Стропа изготавливается под высоту вашего зала. Длину и рабочую ячейку рассчитываем предварительно; цвет можно выбрать на свой вкус.</p><div class="pb28-strappanel"><div><div class="length-panel"><small>S · Расчётная рабочая длина до выбранной ячейки</small><div class="length-number" id="autoStrapLength">—</div><small>Это <b>не полная длина изготовленной стропы</b>. Для готовой детали необходимо подтвердить расположение ячеек.</small><div class="length-line"><label for="strapMeasured">Фактическая длина, если измерена</label><span><input id="strapMeasured" type="number" min="0" max="400" step="1" placeholder="—"> см</span></div><p class="length-note" id="strapStatus"></p></div></div><div><b>Стропа под ваш заказ</b><p class="pb28-description">Номинальная длина изготовления — от 15 до 400 см. Шаг регулировочных ячеек — 5 или 10 см. Реальная рабочая длина зависит от выбранной ячейки.</p><label class="label" for="strapPitchChoice">Шаг регулировки</label><select id="strapPitchChoice" style="width:100%;padding:10px;border:1px solid #b8d1df;border-radius:9px;margin:6px 0 10px"><option value="10">10 см</option><option value="5">5 см</option></select><b>Выберите цвет стропы</b><div class="pb28-color-group" id="strapColors"><button class="pb28-swatch" type="button" data-strapcolor="black" aria-pressed="true"><span class="pb28-dot" style="background:#1e293b"></span>Чёрный</button><button class="pb28-swatch" type="button" data-strapcolor="blue" aria-pressed="false"><span class="pb28-dot" style="background:#0284c7"></span>Синий</button><button class="pb28-swatch" type="button" data-strapcolor="turquoise" aria-pressed="false"><span class="pb28-dot" style="background:#06b6d4"></span>Бирюзовый</button><button class="pb28-swatch" type="button" data-strapcolor="custom" aria-pressed="false"><span class="pb28-dot" style="background:conic-gradient(#8b5cf6,#f97316,#14b8a6,#8b5cf6)"></span>Свой цвет</button></div><p class="pb28-unverified">Цветовые решения — пожелание для заказа; наличие нужной стропы и её сертифицированные характеристики уточняет производитель.</p></div></div></div>
+<div class="card"><h2>04. Потолочное крепление и страховка</h2><p class="pb28-description">Для обсуждения проекта можно рассмотреть основную точку подвеса и две отдельные страховочные точки. Они предназначены для резервирования, если основной узел разрушится. Однако их наличие само по себе не обеспечивает безопасный перехват нагрузки.</p><div class="diagram" style="margin:12px auto;max-width:760px"><svg viewBox="0 0 720 235" style="display:block;width:100%;height:auto" role="img" aria-label="Концептуальная схема трёх потолочных точек: пунктир от резервных анкеров сходится к центральной зоне, но не крепится к основному анкеру"><rect x="48" y="25" width="624" height="18" rx="5" fill="#344f65"/><g stroke="#879ba9" stroke-width="5" fill="#fff"><circle cx="160" cy="65" r="12"/><circle cx="360" cy="65" r="12"/><circle cx="560" cy="65" r="12"/></g><path d="M360 78 V196" stroke="#008fb1" stroke-width="6" stroke-linecap="round"/><path d="M160 78 C205 77 300 75 346 78" fill="none" stroke="#c48b30" stroke-dasharray="8 7" stroke-width="3"/><path d="M560 78 C515 77 420 75 374 78" fill="none" stroke="#c48b30" stroke-dasharray="8 7" stroke-width="3"/><ellipse cx="360" cy="204" rx="32" ry="13" fill="#d4eef4" stroke="#087fa5" stroke-width="4"/><g font-size="13" font-weight="700" fill="#173a53" text-anchor="middle"><text x="160" y="98">Резерв 1</text><text x="360" y="98">Основной</text><text x="560" y="98">Резерв 2</text></g><text x="360" y="229" text-anchor="middle" font-size="11" fill="#6d501e">Только принцип резервирования, НЕ монтажная схема</text></svg><p class="pb28-unverified">Коричневый пунктир условно сводится к центральной зоне подвеса, как показано на схеме, но НЕ означает крепление страховочных линий к основному анкеру или пропускание через его кольцо. При отказе основного анкера страховочная система должна сохранять независимый силовой путь. Конструкцию, крепёж и динамический перехват рассчитывает специалист.</p></div><div class="pb28-safety"><b>Важно для установки:</b> три анкера не являются универсальным готовым решением. Несущую способность основания, расстояния между анкерами, независимость страховочных точек, возможный отказ бетонного основания, ударную нагрузку при перехвате и компоненты резервной системы должен проверить квалифицированный инженер. Страховка должна удерживать нагрузку даже при полном разрушении основной точки — крепить её исключительно к разрушаемому центральному анкеру нельзя.</div><p class="pb28-unverified">В заявке фиксируем пожелание: «центральное рабочее крепление + две независимые резервные точки». Окончательное проектное решение — только после обследования потолка и расчёта.</p></div>
+<div class="card"><h2>05. Крупная схема выбранного подвеса</h2><p class="sub">Все элементы подписаны по порядку сверху вниз; выбранный вертлюг, трос, стропа и их параметры обновляются автоматически.</p><div class="pb28-rig-wrap"><div class="diagram" id="proposalRig"></div></div><div class="legend"><div><small>H · высота потолка</small><b id="proposalH">—</b></div><div><small>L · трос с двумя карабинами</small><b id="proposalL">—</b></div><div><small>V · вертлюг с двумя карабинами</small><b id="proposalV">—</b></div><div><small>S · расчётная рабочая длина стропы</small><b id="proposalS">—</b></div></div><div class="pb28-simple-report" style="margin-top:12px"><div><small>Тип троса</small><b id="rigRopeType" style="font-size:14px">—</b></div><div><small>Вертлюг</small><b id="rigSwivelType" style="font-size:14px">—</b></div><div><small>Стропа</small><b id="rigStrapColor" style="font-size:14px">—</b></div></div></div>
+<div class="card"><h2>Предварительные размеры выбранного комплекта</h2><div id="proposalMeasures" class="technical"></div><p class="plan-info">При расчёте используется высота пояса 118 см — это контрольный пример для одного человека, не норма. Взаимное положение карабинов в сборке требует проверки; автоматического подтверждения безопасной конструкции нет.</p><div id="proposalCaution" class="check"></div></div>
+<div class="pb28-next buttons"><button class="secondary" data-next="people">Назад · Клиенты</button><button class="primary" data-next="report">Перейти к плану и заявке</button></div>
+</div></section>
+<section id="report" class="panel"><div class="layout"><div><div class="card"><h2>Итоговая заявка PROBUNGEE</h2><p class="sub">Данные зала, диапазоны клиентов и выбранная комплектация связаны. Любое изменение в первых трёх вкладках отражается здесь.</p><div class="report-client" id="reportText"></div><details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Техническое приложение для PROBUNGEE</summary><div class="report" id="reportTech" style="margin-top:8px"></div></details><div class="buttons" style="margin-top:13px"><button class="primary" id="copyReport">Скопировать заявку</button><button class="secondary" id="saveReport">Сохранить TXT</button><button class="secondary" onclick="window.print()">Печать / PDF</button></div></div></div>
+<div><div class="card"><h2>Предварительный план креплений</h2><p class="sub">Автоматическая модель сетки на основе измеренного вылета спортсмена и роста клиентов. <b>Радиус — ориентир по одному замеру, не норматив безопасной дистанции.</b> Точки не являются инструкцией по монтажу.</p><div class="capacity-strip"><div><small>Заявлено клиентом</small><b id="countRequested">— мест</b></div><div><small>По предварительной сетке</small><b id="countCalculated">— мест</b></div><div><small>Сравнение</small><b id="countVerdict">—</b></div></div><div class="plan-advice"><b>Предложение PROBUNGEE:</b> сначала показываем все заявленные места на эскизе. Точки можно передвинуть мышью или пальцем. Пересечение окружностей подсвечивается, но <b>не означает разрешённое сближение или безопасность</b>.</div>
+<div class="motion-grid">
+ <div class="motion-card"><h3>01 · Вид сбоку: геометрия движения</h3>
+ <div class="motion-controls"><label for="demoAngle">Условный угол отклонения</label><input id="demoAngle" type="range" min="0" max="60" step="5" value="30"><b id="demoAngleValue">30°</b></div>
+ <div id="motionSideDiagram" aria-live="polite"></div>
+ <div class="motion-metric"><span>L · расчётная длина от анкера до пояса</span><b id="motionL">—</b></div>
+ <div class="motion-metric"><span>x · вынос пояса при выбранном угле</span><b id="motionX">—</b></div>
+ <p class="motion-note">Угол здесь меняется только для иллюстрации геометрии: x = L × sin(угол). Это не измеренный максимальный угол и не прогноз прыжков. Длина L приблизительна, без динамического растяжения.</p></div>
+ <div class="motion-card"><h3>02 · Вид сверху: два разных радиуса</h3>
+ <div id="motionTopDiagram" aria-live="polite"></div>
+ <div class="motion-metric"><span>R₁ · оценка вылета по наблюдению</span><b id="motionObserved">—</b></div>
+ <div class="motion-metric"><span>R₂ · замеренный радиус (необязательно)</span><b id="motionVerified">нет данных</b></div>
+ <label for="verifiedRadius" style="display:block;font-weight:700;font-size:12px;margin:12px 0 4px">R₂ · измеренный охват в конкретной тренировочной программе, см</label>
+ <input id="verifiedRadius" class="motion-input" type="number" min="50" max="1000" placeholder="Нет замера" step="1" value="" aria-describedby="radiusVerifyNote">
+ <label style="display:flex;align-items:flex-start;gap:7px;font-size:12px;margin:10px 0"><input type="checkbox" id="verifiedRadiusUse" style="margin-top:3px">Использовать введённый R₂ вместо R₁ в <b>предварительной сетке</b></label>
+ <p class="motion-note" id="radiusVerifyNote">R₁ оценён из одного замера: 83 см смещения пояса + 113 см до кончиков пальцев при росте 162 см. Для другого роста длина рук масштабируется ориентировочно; высота зала здесь не определяет безопасный радиус.</p>
+ </div></div>
+ <div class="motion-unverified">Даже если R₂ введён по наблюдению или измерению, это не подтверждает безопасную дистанцию для всех упражнений и посетителей. До проверки динамики, направления движений, креплений и зазоров расчёт числа мест остаётся геометрическим эскизом.</div>
+ <div class="plan-tools"><button type="button" id="planAuto" aria-pressed="true">Расставить по умолчанию</button><button type="button" id="planReset">Сбросить перемещения</button><button type="button" id="planConservative">Показать расчётную вместимость</button></div>
+<div class="diagram" id="reportFloorPlan"></div>
+<div class="plan-stats"><div><small>Отображено точек</small><b id="renderedCount">—</b></div><div><small>Пересечений расчётных зон</small><b id="collisionCount">—</b></div><div><small>Минимальное расстояние между точками</small><b id="minDistance">—</b></div><div><small>Статус плана</small><b id="planState">Эскиз</b></div></div><div class="legend"><div><small>R · радиус для предварительной сетки</small><b id="reportRadius">—</b></div><div><small>P · шаг осей (по модели)</small><b id="reportPitchModel">—</b></div><div><small>Зазор между зонами</small><b id="reportGap">—</b></div></div><div class="legend"><div><small>W · ширина</small><b id="reportW">—</b></div><div><small>D · длина</small><b id="reportD">—</b></div><div><small>N · число мест</small><b id="reportN">—</b></div><div><small>Тип оценки</small><b id="reportPitch">Предварительная</b></div></div><p class="plan-info" id="planPositions"></p><div class="check">По умолчанию R₁ оценён из одного наблюдения при росте 162 см (83 + 113 = 196 см) и ориентировочного масштабирования по максимальному росту группы. Это не проверенный предел движения, не учтены динамические нагрузки, индивидуальная техника, раскачивание, препятствия и конструкция анкеров. Расчётная вместимость — только сравнение геометрической модели, не разрешение на монтаж или занятия.</div></div>
+<div class="card"><h2>Схема выбранной системы</h2><div class="diagram" id="reportRig"></div><div id="reportConfig" class="technical"></div></div>
+<div class="card"><h3>Что дальше?</h3><p>Передайте заявку специалисту PROBUNGEE. Он проверит крепление, фактическую высоту точки анкера, рабочую ячейку и необходимый запас до пола и препятствий.</p><div class="buttons"><button class="secondary" data-next="hall">Изменить зал</button><button class="secondary" data-next="people">Изменить клиентов</button><button class="secondary" data-next="result">Изменить оборудование</button></div></div></div></div></section><footer>Тестовый интерфейс PROBUNGEE 2.13. Расчёт геометрии и подбор изделия не заменяют инженерную проверку безопасности.</footer></main>
+<script>
+'use strict';
+const spec=[
+{id:'h',label:'Высота потолка в зале',symbol:'H',min:200,max:800,step:10,value:320,unit:'см',group:'hall',note:'Задайте фактическую высоту помещения. Монтажную высоту анкера уточним отдельно.'},
+{id:'w',label:'Ширина зала',symbol:'W',min:200,max:3000,step:10,value:800,unit:'см',group:'hall'},
+{id:'d',label:'Длина зала',symbol:'D',min:200,max:5000,step:10,value:1000,unit:'см',group:'hall'},
+{id:'n',label:'Планируемое число мест',symbol:'N',min:1,max:50,step:1,value:9,unit:'мест',group:'hall',note:'Не является подтверждённой вместимостью зала.'},
+{id:'tMin',label:'Минимальный рост клиента',symbol:'Tmin',min:110,max:220,step:1,value:150,unit:'см',group:'people'},
+{id:'tMax',label:'Максимальный рост клиента',symbol:'Tmax',min:110,max:220,step:1,value:185,unit:'см',group:'people'},
+{id:'mMin',label:'Минимальная масса клиента',symbol:'Mmin',min:20,max:200,step:1,value:45,unit:'кг',group:'people'},
+{id:'mMax',label:'Максимальная масса клиента',symbol:'Mmax',min:20,max:200,step:1,value:113,unit:'кг',group:'people'}];
+const $=id=>document.getElementById(id);
+const state=Object.fromEntries(spec.map(p=>[p.id,p.value]));
+const fmt=v=>Number(v).toLocaleString('ru-RU');
+function renderFields(){for(const p of spec){if(p.group==='people')continue;const box=document.createElement('div');box.className='field';box.innerHTML=`<div class="head"><span class="label"><span class="var">${p.symbol}</span>${p.label}</span><div class="values"><input type="number" id="v-${p.id}" min="${p.min}" max="${p.max}" step="1" value="${p.value}" aria-label="${p.label}"><span class="unit">${p.unit}</span></div></div><input type="range" id="r-${p.id}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.value}" aria-label="Ползунок: ${p.label}">${p.note?`<small>${p.note}</small>`:''}`;$(p.group+'Fields').appendChild(box);
+ const numeric=$('v-'+p.id),range=$('r-'+p.id);range.addEventListener('input',()=>{numeric.value=range.value;state[p.id]=Number(range.value);update()});numeric.addEventListener('input',()=>{const x=Number(numeric.value);if(!Number.isFinite(x)||numeric.value==='')return;state[p.id]=x;if(x>=p.min&&x<=p.max){range.value=Math.round(x/p.step)*p.step;}update()});}}
+function createDualField(container, config){
+ const {minId,maxId,label,unit,lo,hi}=config;
+ const el=document.createElement('div');el.className='dual-field';
+ el.innerHTML=`<div class="dual-heading">${label} · диапазон клиентов</div>
+ <div class="dual-values"><div class="dual-control"><label for="v-${minId}"><span class="var">${unit==='см'?'Tmin':'Mmin'}</span> Минимум</label><div class="dual-value-row"><input id="v-${minId}" type="number" min="${lo}" max="${hi}" step="1" value="${state[minId]}"><span class="dual-unit">${unit}</span></div></div>
+ <div class="dual-control"><label for="v-${maxId}"><span class="var">${unit==='см'?'Tmax':'Mmax'}</span> Максимум</label><div class="dual-value-row"><input id="v-${maxId}" type="number" min="${lo}" max="${hi}" step="1" value="${state[maxId]}"><span class="dual-unit">${unit}</span></div></div></div>
+ <div class="dual-range" role="group" aria-label="${label}: выбор диапазона от минимума до максимума"><div class="dual-track"></div><div class="dual-fill"></div><div class="dual-thumb" role="slider" tabindex="0" data-edge="min" aria-label="${label}: минимальное значение" aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${state[minId]}"></div><div class="dual-thumb" role="slider" tabindex="0" data-edge="max" aria-label="${label}: максимальное значение" aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${state[maxId]}"></div></div>
+ <div class="dual-boundaries"><span>${lo} ${unit}</span><span>${hi} ${unit}</span></div>`;
+ container.appendChild(el);
+ const track=el.querySelector('.dual-range');const fill=el.querySelector('.dual-fill');
+ const thumbMin=el.querySelector('[data-edge=min]');const thumbMax=el.querySelector('[data-edge=max]');
+ const minInput=$('v-'+minId),maxInput=$('v-'+maxId);
+ const clamp=(x)=>Math.max(lo,Math.min(hi,Math.round(x)));
+ function paint(){const l=100*(state[minId]-lo)/(hi-lo),r=100*(state[maxId]-lo)/(hi-lo);
+  thumbMin.style.left=l+'%';thumbMax.style.left=r+'%';fill.style.left=l+'%';fill.style.width=(r-l)+'%';
+  thumbMin.setAttribute('aria-valuenow',state[minId]);thumbMax.setAttribute('aria-valuenow',state[maxId]);
+  minInput.value=state[minId];maxInput.value=state[maxId];}
+ function setEdge(edge,value){let x=clamp(value);
+   if(edge==='min')state[minId]=Math.min(x,state[maxId]);
+   else state[maxId]=Math.max(x,state[minId]);
+   paint();update();}
+ for(const [edge,input] of [['min',minInput],['max',maxInput]]){
+  input.addEventListener('input',()=>{if(input.value==='')return;const v=Number(input.value);if(Number.isFinite(v))setEdge(edge,v);});
+  input.addEventListener('change',paint);
+ }
+ for(const thumb of [thumbMin,thumbMax]){
+  const edge=thumb.dataset.edge;let drag=false;
+  thumb.addEventListener('pointerdown',e=>{drag=true;thumb.setPointerCapture(e.pointerId);e.preventDefault();});
+  thumb.addEventListener('pointermove',e=>{if(!drag)return;const rect=track.getBoundingClientRect();const fraction=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));setEdge(edge,lo+fraction*(hi-lo));});
+  thumb.addEventListener('pointerup',()=>drag=false);
+  thumb.addEventListener('pointercancel',()=>drag=false);
+  thumb.addEventListener('keydown',e=>{let shift=0;if(e.key==='ArrowRight'||e.key==='ArrowUp')shift=1;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')shift=-1;else if(e.key==='Home'){setEdge(edge,lo);e.preventDefault();return;}else if(e.key==='End'){setEdge(edge,hi);e.preventDefault();return;}if(shift){setEdge(edge,state[edge==='min'?minId:maxId]+shift);e.preventDefault();}});
+ }
+ paint();
+}
+createDualField($('peopleFields'),{minId:'tMin',maxId:'tMax',label:'Рост',unit:'см',lo:110,hi:220});
+createDualField($('peopleFields'),{minId:'mMin',maxId:'mMax',label:'Масса',unit:'кг',lo:20,hi:200});
+const selection={rope:'loop',swivel:'bearing',manualRope:false,strapColor:'black',strapPitch:10};
+const ropeOptions={loop:{length:140,label:'Строповые петли',rubber:90,measured:true},ring:{length:109,label:'Металлические кольца Ø 5/7 см',rubber:80,measured:true}};
+function proposal(){
+ const rope=ropeOptions[selection.rope],v=selection.swivel==='bearing'?25:28.5;
+ const target=118; // контрольное положение из ранее измеренной геометрии, не норматив
+ const span=state.h-target,strap=span-rope.length-v;
+ const possible=strap>=15&&strap<=400;
+ return {rope,v,target,span,strap,possible};
+}
+function rigSVG(p){
+ const H=state.h, rope=p.rope, S=Number.isFinite(p.strap)?p.strap.toFixed(1).replace('.',','):'—';
+ const isRing=selection.rope==='ring';const col=selection.strapColor==='blue'?'#0284c7':selection.strapColor==='turquoise'?'#06b6d4':selection.strapColor==='custom'?'#8b5cf6':'#23334b';
+ const row=(y,n,label,sub)=>`<line x1="284" y1="${y}" x2="332" y2="${y}" stroke="#7ea9ba" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="342" cy="${y}" r="14" fill="#007fa7"/><text x="342" y="${y+5}" fill="white" text-anchor="middle" font-size="14" font-weight="800">${n}</text><text x="366" y="${y-3}" font-size="16" fill="#102c46" font-weight="800">${label}</text><text x="366" y="${y+19}" font-size="12" fill="#4e7187">${sub}</text>`;
+ return `<svg class="pb28-rig-svg" viewBox="0 0 850 885" role="img" aria-label="Схема: анкер, карабин, стропа, карабин, вертлюг, карабин, эластичный трос, карабин и пояс"><defs><linearGradient id="rubber28" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12cee3"/><stop offset="1" stop-color="#0879a7"/></linearGradient></defs>
+ <rect x="102" y="37" width="370" height="24" rx="5" fill="#304d65"/><text x="285" y="27" text-anchor="middle" font-size="17" font-weight="800" fill="#143b56">ПОТОЛОК · H = ${(H/100).toFixed(2).replace('.',',')} м</text>
+ <circle cx="285" cy="77" r="12" fill="white" stroke="#71889b" stroke-width="7"/>
+ <rect x="273" y="100" width="24" height="55" rx="12" fill="none" stroke="#667f94" stroke-width="7"/><rect x="273" y="103" width="24" height="18" rx="6" fill="#a4b8c6"/>
+ <path d="M285 154 V276" stroke="${col}" stroke-width="14" stroke-linecap="round"/><g fill="none" stroke="#d0ecf3" stroke-width="2.5">${[0,1,2,3,4,5].map(i=>`<rect x="275" y="${172+i*17}" width="20" height="11" rx="5"/>`).join('')}</g>
+ <rect x="273" y="283" width="24" height="45" rx="12" fill="none" stroke="#667f94" stroke-width="7"/>
+ ${selection.swivel==='bearing'?`<path d="M285 336 Q266 356 285 368 Q304 356 285 336" fill="#273e55"/><path d="M274 368 Q284 381 296 368 L300 394 Q286 406 271 394 Z" fill="#ec8d25" stroke="#aa651e" stroke-width="3"/>`:`<circle cx="285" cy="350" r="17" fill="none" stroke="#869ba9" stroke-width="7"/><rect x="274" y="356" width="22" height="36" rx="7" fill="#a3b7bf" stroke="#687c89" stroke-width="3"/><circle cx="285" cy="402" r="17" fill="none" stroke="#869ba9" stroke-width="7"/>`}
+ <rect x="273" y="417" width="24" height="47" rx="12" fill="none" stroke="#667f94" stroke-width="7"/>
+ ${isRing?`<circle cx="285" cy="486" r="15" fill="none" stroke="#8898a5" stroke-width="7"/>`:`<path d="M271 462 Q253 492 285 504 Q317 492 299 462" fill="none" stroke="#23334b" stroke-width="9"/>`}
+ <g stroke="url(#rubber28)" stroke-width="7" stroke-linecap="round" fill="none">${[-15,-8,0,8,15].map(dx=>`<path d="M${285+dx} 506 Q${276+dx} 602 ${285+dx} 708"/>`).join('')}</g>
+ ${isRing?`<circle cx="285" cy="728" r="15" fill="none" stroke="#8898a5" stroke-width="7"/>`:`<path d="M270 710 Q255 744 285 752 Q315 744 300 710" fill="none" stroke="#23334b" stroke-width="9"/>`}
+ <rect x="273" y="765" width="24" height="48" rx="12" fill="none" stroke="#667f94" stroke-width="7"/><path d="M233 835 Q285 816 337 835 L326 853 Q284 839 244 853 Z" fill="#d5eef5" stroke="#0080a6" stroke-width="4"/>
+ <path d="M87 75 V844" stroke="#0c9bbe" stroke-width="2" stroke-dasharray="6 5"/><path d="M82 75H92M82 844H92" stroke="#0c9bbe" stroke-width="3"/><text x="65" y="466" transform="rotate(-90 65 466)" text-anchor="middle" font-size="15" fill="#007b9d" font-weight="700">Точка крепления → пояс · схема не в масштабе</text>
+ ${row(75,'1','Потолочный анкер','Центральная несущая точка')}
+ ${row(126,'2','Верхний карабин','Контрольный размер 10 см')}
+ ${row(219,'3','Регулировочная стропа',`S ≈ ${S} см · шаг ${selection.strapPitch} см`)}
+ ${row(305,'4','Карабин в ячейке','Соединение со стропой')}
+ ${row(376,'5','Вертлюг',selection.swivel==='bearing'?'Подшипниковый · связка 25 см':'Стандартный · связка 28,5 см')}
+ ${row(438,'6','Карабин под вертлюгом','Общий с верхом тросовой сборки')}
+ ${row(588,'7','Эластичный трос',`${rope.rubber} см резина · ${rope.length} см сборка`)}
+ ${row(786,'8','Нижний карабин','Крепится к поясу спортсмена')}
+ ${row(845,'9','Пояс спортсмена','Нижняя контрольная точка')}
+ <text x="285" y="877" text-anchor="middle" font-size="11" fill="#537086">Страховочные крепления показаны отдельно в блоке 04</text>
+ </svg>`;
+}
+// Геометрическая модель для предварительной компоновки — не расчёт безопасного радиуса.
+// Измеренный случай: высота спортсмена 162 см; горизонтальный вылет поясного карабина 83 см;
+// от карабина до пальцев 113 см => 196 см от оси анкера.
+// Для роста другой группы 113 см приблизительно масштабируется; 83 см оставлены неизменными.
+let manualAnchors=null, anchorManualDims='', planViewMode='requested';
+function initialRequestedPoints(n,w,d){
+ const count=Math.min(50,Math.max(0,n));
+ const cols=Math.max(1,Math.ceil(Math.sqrt(count*w/d)));
+ const rows=Math.ceil(count/cols);
+ const marginX=Math.min(w*.14,60),marginY=Math.min(d*.14,60);
+ return Array.from({length:count},(_,i)=>({x:marginX+(i%cols+.5)*(w-2*marginX)/cols,y:marginY+(Math.floor(i/cols)+.5)*(d-2*marginY)/rows}));
+}
+function evaluateAnchors(points,R){
+ let overlaps=0,nearWall=0,minSep=Infinity;
+ for(let i=0;i<points.length;i++){
+  const a=points[i];if(a.x<R||a.x>state.w-R||a.y<R||a.y>state.d-R)nearWall++;
+  for(let j=0;j<i;j++){const b=points[j],dist=Math.hypot(a.x-b.x,a.y-b.y);minSep=Math.min(dist,minSep);if(dist<2*R)overlaps++;}
+ }
+ return {overlaps,nearWall,minSep:Number.isFinite(minSep)?minSep:null};
+}
+function planningModel(){
+ const measuredBeltOffset=83, measuredArm=113, referenceHeight=162;
+ const armEstimate=measuredArm*state.tMax/referenceHeight;
+ const observedEstimate=Math.ceil(measuredBeltOffset+armEstimate);
+ const radiusField=$('verifiedRadius'),radiusRaw=radiusField?radiusField.value.trim():'';
+ const submitted=radiusRaw!==''?Number(radiusRaw):null;
+ const verifiedCandidate=submitted!==null&&Number.isFinite(submitted)&&submitted>=50&&submitted<=1000?submitted:null;
+ const useMeasured=Boolean($('verifiedRadiusUse')&&$('verifiedRadiusUse').checked&&verifiedCandidate!==null);
+ const R=useMeasured?verifiedCandidate:observedEstimate;
+ const gap=Math.max(0,Math.min(150,Number($('extraGap').value)||0));
+ const pitch=2*R+gap;
+ // Минимальный отступ центра зоны от стены — расчётный R; между центрами — P.
+ const cols=Math.max(0,Math.floor((state.w+gap)/pitch));
+ const rows=Math.max(0,Math.floor((state.d+gap)/pitch));
+ const capacity=Math.min(50,cols*rows);
+ const requested=state.n;
+ const points=[];
+ const count=Math.min(requested,capacity);
+ // Центрируем заполненный прямоугольный ряд по залу, избегаем излишних точек.
+ // Компактная сетка, которая гарантированно помещается в рассчитанные пределы.
+ const useCols=count===0?0:Math.min(cols,Math.ceil(count/Math.max(1,rows)));
+ const useRows=count===0?0:Math.ceil(count/useCols);
+ for(let i=0;i<count;i++){
+   const row=Math.floor(i/useCols),col=i%useCols;
+   const inRow=Math.min(useCols,count-row*useCols);
+   const x=inRow===1?state.w/2:state.w/2-(inRow-1)*pitch/2+col*pitch;
+   const y=useRows===1?state.d/2:state.d/2-(useRows-1)*pitch/2+row*pitch;
+   points.push({x,y});
+ }
+ const key=[state.w,state.d,requested].join(':');
+ if(anchorManualDims!==key){manualAnchors=null;anchorManualDims=key;}
+ const requestedPoints=manualAnchors||initialRequestedPoints(requested,state.w,state.d);
+ const displayPoints=planViewMode==='requested'?requestedPoints:points;
+ return {R,gap,pitch,cols,rows,capacity,requested,points,displayPoints,armEstimate,observed:196,observedEstimate,verifiedCandidate,useMeasured};
+}
+function floorPlanSVG(model){
+ const w=state.w,d=state.d,ox=52,oy=55,fw=364,fh=270;
+ const sx=fw/w,sy=fh/d,points=model.displayPoints||model.points;
+ const isEditable=planViewMode==='requested';
+ const conflicts=points.map((p,i)=>p.x<model.R||p.y<model.R||p.x>w-model.R||p.y>d-model.R||points.some((q,j)=>i!==j&&Math.hypot(p.x-q.x,p.y-q.y)<2*model.R));
+ const markers=points.map((p,i)=>{
+  const x=ox+p.x*sx,y=oy+p.y*sy,rx=model.R*sx,ry=model.R*sy;
+  const bad=conflicts[i];
+  return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${bad?'#f9a177':'#67d5e9'}" fill-opacity=".14" stroke="${bad?'#d5713b':'#00a8c6'}" stroke-width="1.6" stroke-dasharray="4 3" pointer-events="none"/><g class="anchor-point" data-anchor-index="${i}" ${isEditable?'':'style="cursor:default"'}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" class="${bad?'plan-conflict':''}" fill="#008db0" stroke="#125b73" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold" pointer-events="none">${i+1}</text></g>`;
+ }).join('');
+ return `<svg class="plan-svg" viewBox="0 0 470 379" role="img" aria-label="Эскиз с ${points.length} точками, положение можно изменять"><rect x="${ox}" y="${oy}" width="${fw}" height="${fh}" rx="7" fill="#fff" stroke="#5c829a" stroke-width="2.5"/><text x="234" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#007da5">W = ${(w/100).toFixed(2).replace('.',',')} м</text><text x="24" y="185" text-anchor="middle" transform="rotate(-90 24 185)" font-size="14" font-weight="bold" fill="#007da5">D = ${(d/100).toFixed(2).replace('.',',')} м</text>${markers}<text x="234" y="354" text-anchor="middle" font-size="12" fill="#365a72">${points.length} точек · эскиз · ${model.useMeasured?"R₂":"R₁"} = ${model.R} см</text><text x="234" y="370" text-anchor="middle" font-size="10" fill="#8c5b20">Не является планом монтажа или безопасной расстановкой</text></svg>`;
+}
+function bindPlanDragging(){
+ const svg=$('reportFloorPlan').querySelector('svg');if(!svg||planViewMode!=='requested')return;
+ let dragging=-1;
+ const move=e=>{
+  if(dragging<0)return;
+  const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  const matrix=svg.getScreenCTM();if(!matrix)return;
+  const local=pt.matrixTransform(matrix.inverse());
+  const x=Math.max(0,Math.min(state.w,(local.x-52)*state.w/364)),y=Math.max(0,Math.min(state.d,(local.y-55)*state.d/270));
+  manualAnchors[dragging]={x,y};
+  const m=planningModel();svg.outerHTML=floorPlanSVG(m);
+  updatePlanOnly(m);
+ };
+ svg.addEventListener('pointerdown',e=>{
+  const g=e.target.closest('[data-anchor-index]');if(!g)return;
+  dragging=Number(g.getAttribute('data-anchor-index'));
+  if(!manualAnchors)manualAnchors=initialRequestedPoints(state.n,state.w,state.d);
+  e.preventDefault();svg.setPointerCapture(e.pointerId);
+ });
+ svg.addEventListener('pointermove',e=>{if(dragging<0)return;
+  const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  const matrix=svg.getScreenCTM();if(!matrix)return;
+  const local=pt.matrixTransform(matrix.inverse());
+  manualAnchors[dragging]={x:Math.max(0,Math.min(state.w,(local.x-52)*state.w/364)),y:Math.max(0,Math.min(state.d,(local.y-55)*state.d/270))};
+  // Update all geometry without re-creating captured SVG element
+  const m=planningModel(),pts=manualAnchors;
+  svg.querySelectorAll('[data-anchor-index]').forEach((g,i)=>{
+   const x=52+pts[i].x*364/state.w,y=55+pts[i].y*270/state.d;
+   g.querySelector('circle').setAttribute('cx',x);g.querySelector('circle').setAttribute('cy',y);
+   g.querySelector('text').setAttribute('x',x);g.querySelector('text').setAttribute('y',y+4);
+   const ellipse=g.previousElementSibling;if(ellipse&&ellipse.tagName.toLowerCase()==='ellipse'){ellipse.setAttribute('cx',x);ellipse.setAttribute('cy',y);}
+  });
+  updatePlanOnly(m);
+ });
+ svg.addEventListener('pointerup',()=>{dragging=-1;update();});
+ svg.addEventListener('pointercancel',()=>{dragging=-1;update();});
+}
+function updatePlanOnly(model){
+ const points=model.displayPoints||model.points,stats=evaluateAnchors(points,model.R);
+ $('renderedCount').textContent=points.length+' из '+state.n;
+ $('collisionCount').textContent=stats.overlaps+' пар';
+ $('minDistance').textContent=stats.minSep===null?'—':Math.round(stats.minSep)+' см';
+ $('planState').textContent=stats.overlaps||stats.nearWall?'Есть пересечения/выход за границы':'Без пересечений в модели';
+}
+function probungeeStrandProposal(maxMass){
+ // Внутренние производственные ориентиры PROBUNGEE, не таблица предельных нагрузок.
+ if(maxMass < 70 || maxMass > 110) return {count:null};
+ if(maxMass<=90) return {count:12};
+ if(maxMass<=100) return {count:14};
+ return {count:16};
+}
+function automaticRopeByHeight(){return state.h<=280?'ring':'loop';}
+function setAutomaticRope(){if(!selection.manualRope) selection.rope=automaticRopeByHeight();}
+function updateMotionViews(plan,p){
+ const a=Number($('demoAngle').value)||0;
+ const L=Math.max(1,state.h-p.target);
+ const x=Math.round(L*Math.sin(a*Math.PI/180));
+ $('demoAngleValue').textContent=a+'°';$('motionL').textContent=L+' см';$('motionX').textContent=x+' см';
+ $('motionObserved').textContent=plan.observedEstimate+' см (оценка)';
+ $('motionVerified').textContent=plan.verifiedCandidate===null?'нет данных':plan.verifiedCandidate+' см (введено)';
+ const scale=Math.min(0.55,170/Math.max(L,1)),r=L*scale,baseX=156,baseY=33;
+ const px=baseX+r*Math.sin(a*Math.PI/180),py=baseY+r*Math.cos(a*Math.PI/180);
+ const vertical=baseY+r;
+ $('motionSideDiagram').innerHTML=`<svg viewBox="0 0 340 260" role="img" aria-label="Условный маятник: длина ${L} сантиметров, угол ${a} градусов, горизонтальный вынос ${x} сантиметров"><line x1="30" y1="25" x2="310" y2="25" stroke="#304d65" stroke-width="5" stroke-linecap="round"/><circle cx="${baseX}" cy="${baseY}" r="7" fill="#0085a8"/><line x1="${baseX}" y1="${baseY}" x2="${baseX}" y2="${vertical}" stroke="#9fb1c0" stroke-width="2" stroke-dasharray="5 4"/><line x1="${baseX}" y1="${baseY}" x2="${px}" y2="${py}" stroke="#00a9c6" stroke-width="5" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="12" fill="#007a9e"/><line x1="${baseX}" y1="${py}" x2="${px}" y2="${py}" stroke="#d99c3b" stroke-width="2" stroke-dasharray="4 3"/><text x="25" y="48" fill="#0d3450" font-size="12">Анкер</text><text x="${Math.min(295,px+14)}" y="${Math.max(70,py-10)}" fill="#0d3450" font-size="12">Пояс</text><text x="${baseX+20}" y="${baseY+45}" fill="#ad7828" font-size="12">${a}°</text><text x="${baseX+12}" y="${vertical+29}" fill="#4c6981" font-size="11">L = ${L} см</text><text x="${baseX+18}" y="${py-10}" fill="#ad7828" font-size="11">x = ${x} см</text><text x="170" y="247" text-anchor="middle" fill="#6b8394" font-size="11">Условная модель: не в масштабе зала</text></svg>`;
+ const c=plan.observedEstimate,v=plan.verifiedCandidate,outer=100,inner=v===null?0:Math.min(125,100*v/Math.max(c,1));
+ $('motionTopDiagram').innerHTML=`<svg viewBox="0 0 340 220" role="img" aria-label="Вид сверху: оценка R1 и введённый R2"><rect x="15" y="10" width="310" height="195" rx="8" fill="#fff" stroke="#bfdce9"/><circle cx="170" cy="108" r="${outer}" fill="#2dc6dd" fill-opacity=".1" stroke="#00a9c6" stroke-width="2" stroke-dasharray="5 5"/>${v===null?'':`<circle cx="170" cy="108" r="${inner}" fill="none" stroke="#d59a31" stroke-width="2.5"/>`}<circle cx="170" cy="108" r="6" fill="#007e9e"/><text x="178" y="98" font-size="11" font-weight="700" fill="#0d3450">Точка крепления</text><text x="36" y="30" font-size="12" fill="#0085ab">R₁ ≈ ${c} см</text><text x="36" y="47" font-size="12" fill="#a26d1e">${v===null?'R₂ — не измерен':`R₂ = ${v} см`}</text><text x="170" y="214" text-anchor="middle" font-size="10" fill="#6b8394">Сравнение условное, не схема монтажа</text></svg>`;
+}
+function update(){
+ setAutomaticRope();
+ const h=state.h,w=state.w,d=state.d,area=w*d/10000,p=proposal();
+ $('hallHView').textContent=(h/100).toFixed(2).replace('.',',')+' м';$('areaView').textContent=fmt(Math.round(area*10)/10)+' м²';$('peopleT').textContent=state.tMin+'–'+state.tMax;$('peopleM').textContent=state.mMin+'–'+state.mMax;
+ $('resH').textContent=(h/100).toFixed(2).replace('.',',')+' м';$('resT').textContent=state.tMin+'–'+state.tMax+' см';$('resM').textContent=state.mMin+'–'+state.mMax+' кг';
+ for(const kind of ['ring','loop']){const active=selection.rope===kind;$('rope'+(kind==='ring'?'Ring':'Loop')+'Card').classList.toggle('selected',active);const b=$('rope'+(kind==='ring'?'Ring':'Loop')+'Button');b.textContent=active?'Выбрано ✓':'Выбрать '+(kind==='ring'?'кольца':'петли');b.setAttribute('aria-pressed',active?'true':'false');}
+ $('autoRopeHint').innerHTML=selection.manualRope?'<strong>Ваш выбор:</strong> конструкция троса задана вручную. <button type="button" id="restoreAuto" class="secondary" style="padding:5px 10px;font-size:12px">Вернуть автоматический выбор</button>':'<strong>Предложение PROBUNGEE по высоте:</strong> '+(automaticRopeByHeight()==='ring'?'при высоте потолка до 2,80 м первым показываем компактный трос на металлических кольцах.':'при высоте потолка выше 2,80 м первым показываем трос со строповыми петлями.')+' Это ориентир по геометрии, не проверка безопасности; вариант можно изменить вручную.';
+ const autoBtn=$('restoreAuto');if(autoBtn)autoBtn.addEventListener('click',()=>{selection.manualRope=false;update();});
+ document.querySelectorAll('[data-strapcolor]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.strapcolor===selection.strapColor)));$('strapPitchChoice').value=String(selection.strapPitch);
+ $('bearingPick').setAttribute('aria-pressed',selection.swivel==='bearing'?'true':'false');$('standardPick').setAttribute('aria-pressed',selection.swivel==='standard'?'true':'false');
+ const sDisplay=Number.isFinite(p.strap)?p.strap.toFixed(1).replace('.',',')+' см':'—';
+ const strandSuggestion=probungeeStrandProposal(state.mMax);
+ $('autoStrands').textContent=strandSuggestion.count===null?'Индивидуальный подбор':strandSuggestion.count+' жил';
+ $('autoStrandsNote').textContent=strandSuggestion.count===null?'Параметры требуют отдельного согласования с PROBUNGEE.':'Предварительное предложение PROBUNGEE. Требуется подтверждение по результатам испытаний.';
+ $('proposalMeasures').innerHTML=`<div class="tech-row"><span>Высота потолка (H)</span><b>${(h/100).toFixed(2).replace('.',',')} м</b></div><div class="tech-row"><span>Трос: ${p.rope.label} (L)</span><b>${p.rope.length} см</b></div><div class="tech-row"><span>Резиновая часть</span><b>${p.rope.rubber} см</b></div><div class="tech-row"><span>Вертлюг + 2 карабина (V)</span><b>${String(p.v).replace('.',',')} см</b></div><div class="tech-row"><span>Требуемая рабочая длина стропы (S)*</span><b>${sDisplay}</b></div>`;
+ $('autoStrapLength').textContent=sDisplay;
+ const userStrap=$('strapMeasured').value.trim(),measuredValue=userStrap===''?null:Number(userStrap);
+ $('strapStatus').textContent=measuredValue===null?'Для готовой стропы можно ввести фактическую рабочую длину до выбранной ячейки; расчётная величина остаётся ориентиром.':'Введена рабочая длина '+measuredValue+' см. Отличие от предварительного расчёта: '+(measuredValue-p.strap).toFixed(1).replace('.',',')+' см. Требуется проверка всей сборки.';
+ $('proposalCaution').textContent=!p.possible?'Полученная рабочая длина стропы вне обычного производственного диапазона 15–400 см. Нужна индивидуальная переработка конфигурации и проверка монтажа.':'S — только предварительная геометрическая длина при принятой высоте поясного карабина 118 см и условном учёте общего карабина. Длина изготовляемой стропы и номер ячейки не установлены.';
+ $('proposalRig').innerHTML=rigSVG(p);$('reportRig').innerHTML=rigSVG(p);$('rigRopeType').textContent=p.rope.label;$('rigSwivelType').textContent=selection.swivel==='bearing'?'Подшипниковый':'Стандартный';$('rigStrapColor').textContent=({black:'Чёрный',blue:'Синий',turquoise:'Бирюзовый',custom:'Другой цвет'})[selection.strapColor]+' · шаг '+selection.strapPitch+' см';$('reportConfig').innerHTML=$('proposalMeasures').innerHTML;
+ $('proposalH').textContent=h+' см';$('proposalL').textContent=p.rope.length+' см';$('proposalV').textContent=String(p.v).replace('.',',')+' см';$('proposalS').textContent=sDisplay;
+ const plan=planningModel();updateMotionViews(plan,p);$('planAuto').setAttribute('aria-pressed',String(planViewMode==='requested'));$('planConservative').setAttribute('aria-pressed',String(planViewMode==='conservative'));$('reportFloorPlan').innerHTML=floorPlanSVG(plan);$('hallFloorPlan').innerHTML=floorPlanSVG({...plan,displayPoints:plan.displayPoints});bindPlanDragging();updatePlanOnly(plan);$('reportW').textContent=(w/100).toFixed(2).replace('.',',')+' м';$('reportD').textContent=(d/100).toFixed(2).replace('.',',')+' м';$('reportN').textContent=String(state.n);
+ $('countRequested').textContent=String(state.n)+' мест';
+ $('countCalculated').textContent=String(plan.capacity)+' мест';
+ $('countVerdict').textContent=plan.capacity>=state.n?'В модели без пересечений':'В эскизе есть пересечения';
+ $('countVerdict').className=plan.capacity>=state.n?'ok':'warn';
+ $('reportRadius').textContent=plan.R+' см ('+(plan.useMeasured?'введённый R₂':'оценка R₁')+')';$('reportPitchModel').textContent=plan.pitch+' см';$('reportGap').textContent=plan.gap+' см';
+ $('planPositions').textContent='На плане показано '+plan.displayPoints.length+' из '+state.n+' запрошенных точек. Расчётная сетка без пересечений условных зон вмещает '+plan.capacity+' точек. При пересечениях требуется менять расстановку или число мест; уменьшение шага не является подтверждённой безопасной альтернативой.';
+ const issues=[];for(const field of spec){if(!Number.isFinite(state[field.id])||state[field.id]<field.min||state[field.id]>field.max)issues.push(field.label+' вне диапазона');}if(state.tMin>state.tMax)issues.push('Минимальный рост превышает максимальный');if(state.mMin>state.mMax)issues.push('Минимальная масса превышает максимальную');
+ const report=`PROBUNGEE — предварительная заявка на оборудование\n\n1. ВАШ ЗАЛ\nВысота потолка (H): ${state.h} см\nШирина (W): ${state.w} см\nДлина (D): ${state.d} см\nПлощадь: ${fmt(Math.round(area*10)/10)} м²\nПланируемое число мест: ${state.n}\nПрепятствия: ${$('obstacles').checked?'есть / требуют уточнения':'не отмечены'}\n\n2. ВАШИ КЛИЕНТЫ\nРост: ${state.tMin}–${state.tMax} см\nМасса: ${state.mMin}–${state.mMax} кг\n\n3. ВЫБРАННЫЙ ВАРИАНТ PROBUNGEE\nОкончания: ${p.rope.label}\nРезина: ${p.rope.rubber} см\nКонтрольная длина троса с двумя карабинами (L): ${p.rope.length} см\nПредварительное предложение по числу жил (N): ${strandSuggestion.count===null?'индивидуальный подбор':strandSuggestion.count+' жил'}\nВыбранное количество жил не является подтверждением допустимой массы или безопасности динамических упражнений.\nВертлюг: ${selection.swivel==='bearing'?'подшипниковый альпинистский':'стандартный металлический'}\nДлина связки с двумя карабинами (V): ${p.v} см\nШаг ячеек регулируемой стропы: ${selection.strapPitch} см\nЦвет стропы: ${{black:'чёрный',blue:'синий',turquoise:'бирюзовый',custom:'по согласованию'}[selection.strapColor]}\nРасчётная требуемая рабочая длина стропы (S): ${sDisplay}\nРабочая длина стропы, введённая пользователем: ${measuredValue===null?'не указана':measuredValue+' см'}\nТип троса выбран: ${selection.manualRope?'вручную':'автоматически по высоте (предварительно)'}\nПроверка номера ячейки и длины изготовляемой стропы: требуется\nПожелание по анкерной системе: центральная рабочая точка и две независимые страховочные точки; проект и способность перехвата нагрузки требуют расчёта инженера.\n\n4. ПРЕДВАРИТЕЛЬНАЯ СХЕМА ПОМЕЩЕНИЯ\nЗаявлено мест: ${state.n}; предварительная вместимость прямоугольной сетки: ${plan.capacity}.
+R₁: ${plan.observedEstimate} см (83 см смещение пояса + приблизительное масштабирование 113 см до пальцев для роста ${state.tMax} см). R₂: ${plan.verifiedCandidate===null?"нет измерения":plan.verifiedCandidate+" см (введён клиентом)"}. Для сетки используется ${plan.useMeasured?"R₂":"R₁"} = ${plan.R} см.
+Шаг осей по модели P=2R+зазор: ${plan.pitch} см; дополнительный зазор ${plan.gap} см.
+Расчётная сетка: ${plan.cols} × ${plan.rows}; показано точек ${plan.points.length}.
+Результат сравнения: ${plan.capacity>=state.n?'по модели помещается':'по модели не помещается'}.
+Препятствия и фактический радиус движения не проверены. Геометрия не является безопасной расстановкой или проектом монтажа.\n\n5. ПРОВЕРКА\nЭта заявка описывает предварительную геометрию. Рабочая ячейка, зазоры до пола, динамические нагрузки, крепления и пригодность для занятий требуют инженерного подтверждения.${issues.length?'\n\nПРОВЕРЬТЕ ДАННЫЕ: '+issues.join('; '):''}`;
+ const easyReport=`PROBUNGEE — предварительная заявка
+
+ВАШ ЗАЛ
+Высота потолка: ${(state.h/100).toFixed(2).replace('.',',')} м
+Размер: ${(state.w/100).toFixed(2).replace('.',',')} × ${(state.d/100).toFixed(2).replace('.',',')} м
+Площадь: ${fmt(Math.round(area*10)/10)} м²
+Планируемое число тренажёров: ${state.n}
+Препятствия: ${$('obstacles').checked?'есть, требуется проверка':'не отмечены'}
+
+ВАШИ КЛИЕНТЫ
+Рост: ${state.tMin}–${state.tMax} см
+Масса: ${state.mMin}–${state.mMax} кг
+
+ПРЕДЛОЖЕНИЕ PROBUNGEE
+Трос: ${p.rope.label}
+Резиновая часть: ${p.rope.rubber} см
+Контрольная длина сборки с карабинами: ${p.rope.length} см
+Предварительная комплектация: ${strandSuggestion.count===null?'согласовать индивидуально':strandSuggestion.count+' жил'}
+Вертлюг: ${selection.swivel==='bearing'?'подшипниковый':'стандартный'}
+Регулировочная стропа: рабочая длина ориентировочно ${sDisplay}
+Шаг ячеек: ${selection.strapPitch} см; цвет: ${{black:'чёрный',blue:'синий',turquoise:'бирюзовый',custom:'под заказ'}[selection.strapColor]}
+
+ПЛАН РАЗМЕЩЕНИЯ
+Клиент запросил ${state.n} тренажёров.
+На схеме показано ${plan.displayPoints.length} точек.
+Предварительная вместимость по модели без пересечения зон: ${plan.capacity}.
+Использована окружность радиуса ${plan.R} см (${plan.useMeasured?"введённое наблюдение R₂":"оценка по одному замеру R₁"}). Проверенная безопасная зона не установлена.
+Радиус для сетки: ${plan.useMeasured?"введённый R₂":"оценка R₁"} (${plan.R} см).
+Статус: ${plan.capacity>=state.n?'по модели число мест возможно':'нужна корректировка расстановки или числа мест'}.
+
+Все размеры, крепления и безопасные расстояния подтверждаются специалистом перед монтажом.`;
+ $('reportText').textContent=easyReport;
+ $('reportTech').textContent=report;
+ window.probungeeReport=easyReport+'\n\n--- Техническое приложение ---\n'+report;
+}
+$('planAuto').addEventListener('click',()=>{planViewMode='requested';manualAnchors=null;update();});
+$('planReset').addEventListener('click',()=>{manualAnchors=null;update();});
+$('planConservative').addEventListener('click',()=>{planViewMode='conservative';update();});
+function go(id){document.querySelectorAll('.panel').forEach(el=>el.classList.toggle('active',el.id===id));document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active',el.dataset.step===id));window.scrollTo({top:0,behavior:'smooth'});}document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.step)));document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.next)));$('ropeRingButton').addEventListener('click',()=>{selection.rope='ring';selection.manualRope=true;update();});$('ropeLoopButton').addEventListener('click',()=>{selection.rope='loop';selection.manualRope=true;update();});$('bearingPick').addEventListener('click',()=>{selection.swivel='bearing';update();});$('standardPick').addEventListener('click',()=>{selection.swivel='standard';update();});document.querySelectorAll('[data-strapcolor]').forEach(b=>b.addEventListener('click',()=>{selection.strapColor=b.dataset.strapcolor;update();}));$('strapPitchChoice').addEventListener('change',()=>{selection.strapPitch=Number($('strapPitchChoice').value);update();});$('obstacles').addEventListener('change',update);$('strapMeasured').addEventListener('input',update);$('extraGapRange').addEventListener('input',e=>{$('extraGap').value=e.target.value;update();});$('extraGap').addEventListener('input',e=>{const v=Number(e.target.value);if(Number.isFinite(v))$('extraGapRange').value=v;update();});$('copyReport').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.probungeeReport);$('copyReport').textContent='Скопировано';setTimeout(()=>$('copyReport').textContent='Скопировать заявку',1400)}catch(e){alert('Не удалось скопировать; выделите текст заявки вручную.')}});$('saveReport').addEventListener('click',()=>{const blob=new Blob([window.probungeeReport],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='PROBUNGEE_заявка.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});renderFields();['demoAngle','verifiedRadius','verifiedRadiusUse'].forEach(id=>$(id).addEventListener('input',update));
+update();
+</script></body></html>

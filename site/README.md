@@ -1,0 +1,3 @@
+# PROBUNGEE 2026 — preview
+Next.js project root: site. Preview only. Approved original logo and product photograph, exact calculator 2.13, dark-blue/cyan design, equipment, academy, method, contacts. No indexing; no form submissions, Google Sheets, or Telegram webhook changes in this branch. Existing main and recovery branch untouched. Use npm install and npm run build from site. Vercel Preview root directory: site. Review hosting and personal-data compliance before production. Calculator is an unvalidated planning prototype, not a safety approval.
+Design reference: https://github.com/neprostomaksim/website-designer-agent
