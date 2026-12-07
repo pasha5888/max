@@ -1,0 +1,1 @@
+export default function Faq({items}:{items:[string,string][]}){return <section className="section pale-section"><span className="kicker">PROBUNGEE / Вопросы и ответы</span><h2>Частые <em>вопросы.</em></h2><div className="faq-list">{items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
