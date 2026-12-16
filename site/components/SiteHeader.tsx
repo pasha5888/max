@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 import {usePathname} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
 const groups=[
@@ -16,7 +17,7 @@ useEffect(()=>{setOpen(null);setMobile(false)},[path]);
 const active=(href:string)=>href!=='/#about'&&path===href;
 return <header className="pb-nav-shell" ref={root} onKeyDown={e=>{if(e.key==='Escape'){if(mobile){setMobile(false);mobileButton.current?.focus()}else if(open!==null){buttons.current[open]?.focus();setOpen(null)}}}}>
 <div className="pb-nav-inner">
-<Link href="/" className="pb-brand" aria-label="PROBUNGEE — главная" onClick={close}><img src="/approved-logo.png" alt="PROBUNGEE"/></Link>
+<Link href="/" className="pb-brand" aria-label="PROBUNGEE — главная" onClick={close}><BrandLogo className="pb-light-logo"/></Link>
 <nav className="pb-desktop" aria-label="Основное меню">{groups.map((g,i)=><div className="pb-nav-item" key={g.href} onPointerEnter={e=>{if(e.pointerType==='mouse')setOpen(g.items?i:null)}} onPointerLeave={e=>{if(e.pointerType==='mouse'&&!e.currentTarget.contains(document.activeElement))setOpen(o=>o===i?null:o)}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpen(o=>o===i?null:o)}}>
 {g.items?<><button ref={el=>{buttons.current[i]=el}} type="button" className={'pb-nav-link'+(active(g.href)||(g.href==='/obuchenie'&&path==='/uprazhneniya')?' is-active':'')} aria-expanded={open===i} aria-controls={'pb-dropdown-'+i} onClick={()=>setOpen(o=>o===i?null:i)}>{g.label}<span className={open===i?'pb-chevron rotated':'pb-chevron'}><Arrow down/></span></button><div className="pb-dropdown" id={'pb-dropdown-'+i} hidden={open!==i}><div className="pb-dropdown-label">PROBUNGEE / {g.label}</div>{g.items.map(([href,title,desc])=><Link className="pb-dropdown-link" key={href} href={href} onClick={close} aria-current={active(href)?'page':undefined}><span><strong>{title}</strong><small>{desc}</small></span><Arrow/></Link>)}</div></>:<Link className={'pb-nav-link'+(active(g.href)?' is-active':'')} aria-current={active(g.href)?'page':undefined} href={g.href} onClick={close}>{g.label}</Link>}
 </div>)}</nav>
