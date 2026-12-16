@@ -93,20 +93,38 @@ a,summary{-webkit-tap-highlight-color:transparent}summary:focus-visible{outline:
 .pb-footer-logo{height:88px}
 @media(max-width:520px){.pb-light-logo{height:60px}.pb-footer-logo{height:76px}}
 
-/* AIR V2.3 — continuous, site-wide motion behind the content. */
-body{isolation:isolate;background:#eef8ff}
-body::before{content:'';position:fixed;inset:-12% -10%;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2338b9ec%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M-200%20520%20C240%20650%20690%20210%201800%20145%22%2F%3E%3Cpath%20d%3D%22M-200%20720%20C420%20800%20740%20390%201800%20325%22%2F%3E%3Cpath%20d%3D%22M-200%20990%20C400%20970%20980%20610%201800%20555%22%2F%3E%3Cpath%20d%3D%22M-200%20260%20C400%20390%20950%20-40%201800%20-85%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.94%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M-200%20516%20C240%20646%20690%20206%201800%20141%22%2F%3E%3Cpath%20d%3D%22M-200%20716%20C420%20796%20740%20386%201800%20321%22%2F%3E%3Cpath%20d%3D%22M-200%20986%20C400%20966%20980%20606%201800%20551%22%2F%3E%3Cpath%20d%3D%22M-200%20256%20C400%20386%20950%20-44%201800%20-89%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat;animation:pb-flight-lines 15s ease-in-out infinite alternate}
-@keyframes pb-flight-lines{from{transform:translate3d(-1.5%,-3%,0) rotate(-1.5deg)}to{transform:translate3d(1.5%,3%,0) rotate(1.5deg)}}
-/* Keep the same global layer visible through each section's original palette. */
-.air-hero{background:radial-gradient(ellipse at 86% 30%,#addffb65,transparent 58%),linear-gradient(135deg,#ffffff48 8%,#edf8ff40 55%,#c2e8ff40)}
-.page-hero,.shared-hero{background:radial-gradient(ellipse at 86% 30%,#c2e8ff55,transparent 58%),linear-gradient(135deg,#ffffff48,#eaf6ff40)}
-.light-section{background:#ffffff42}
-.pale-section{background:#eaf7fc55}
-.dark-section,.consult{background:linear-gradient(135deg,#f9fdff48,#dff2fd55)}
-.calc-teaser{background:#f0faff48}
-.calculator-frame{background:#dfedf555}
-.footer{background:#e8f4fc55}
-/* Replace the old per-hero decorations with the uninterrupted shared layer. */
-.air-orbit,.shared-orbit{display:none}
-@media(max-width:760px){body::before{inset:-10% -30%;animation-duration:19s}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none!important;transform:none}}
+
+/* AIR V2.4 — premium sport and engineering: deliberate visual rhythm. */
+body{background:#f7fbff}
+.air-hero{overflow:hidden;background:radial-gradient(ellipse at 86% 30%,#bee6ff,transparent 58%),linear-gradient(135deg,#fff 8%,#edf8ff 55%,#dceeff)}
+/* Motion is exclusive to the homepage opening scene. */
+.air-orbit{animation:air-drift 14s ease-in-out infinite alternate;opacity:.5;box-shadow:0 0 12px #00b4e533}
+.air-orbit.orbit-b{opacity:.3;animation-delay:-5s}
+.air-orbit.orbit-c{display:none}
+.shared-orbit{display:none}
+.page-hero,.shared-hero{background:radial-gradient(ellipse at 92% 10%,#d2ebff,transparent 54%),linear-gradient(135deg,#fff,#edf7ff)}
+/* White editorial sections alternate with cool blue feature bands. */
+.section{padding-top:clamp(64px,7vw,100px);padding-bottom:clamp(64px,7vw,100px)}
+.light-section{background:#fff}
+.pale-section{background:#f0f7fd;border-block:1px solid #e0edf7}
+.dark-section{background:radial-gradient(ellipse at 100% 0%,#dceeff,transparent 70%),#edf6ff;border-block:1px solid #dceaf5}
+.section-top{margin-bottom:clamp(26px,3.2vw,44px)}
+.section .kicker{display:flex;align-items:center;gap:10px;letter-spacing:.12em}
+.section .kicker::before{content:'';width:22px;height:2px;flex:none;border-radius:4px;background:linear-gradient(90deg,#0078df,#00cde6)}
+.product-card{background:linear-gradient(155deg,#fff,#f0f7ff);border:1px solid #dce9f4;box-shadow:0 12px 32px #08244809}
+.product-card.school{background:linear-gradient(155deg,#fff,#e4f2ff)}
+.product-card img{background:radial-gradient(ellipse at 50% 70%,#deeffc,#f7fbff 75%)}
+.values-grid article,.method-preview article{background:#fff;border:1px solid #dce9f4;box-shadow:0 8px 26px #08244808}
+.values-grid article span{display:inline-block;font-size:26px;font-weight:700;letter-spacing:-.04em;color:#0072c6}
+.values-grid h3{margin-top:24px}
+.method-preview article{background:linear-gradient(160deg,#fff,#f5faff)}
+.calc-teaser{background:#fff;border-bottom:1px solid #e3eef6}
+.calc-graphic{background-color:#092b50;background-image:linear-gradient(#79bcf014 1px,transparent 1px),linear-gradient(90deg,#79bcf014 1px,transparent 1px),radial-gradient(ellipse at 70% 20%,#10558a,transparent 70%);background-size:28px 28px,28px 28px,100% 100%;border:1px solid #153f63;box-shadow:0 16px 38px #08244820}
+.consult{background:radial-gradient(ellipse at 100% 0%,#134f80,transparent 68%),#082448;color:#fff}
+.consult h2,.consult h2 em{color:#fff}
+.consult .kicker,.consult .kicker.cyan{color:#8edbff}
+.consult>div>p,.consult .section-top p{color:#d1e6f7}
+.consult .contact-box{background:#fff;color:#082448;border:1px solid #dce9f4;box-shadow:0 18px 48px #04182f40}
+.footer{background:#edf6fc;border-top:1px solid #d9e8f4}
+@media(max-width:760px){.section{padding-top:56px;padding-bottom:56px}.air-orbit{animation-duration:19s}.values-grid h3{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.air-orbit{animation:none!important}}
