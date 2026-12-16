@@ -92,3 +92,21 @@ a,summary{-webkit-tap-highlight-color:transparent}summary:focus-visible{outline:
 .pb-light-logo{display:block;width:auto;height:clamp(62px,5.1vw,80px);max-width:100%;flex:none;overflow:visible}
 .pb-footer-logo{height:88px}
 @media(max-width:520px){.pb-light-logo{height:60px}.pb-footer-logo{height:76px}}
+
+/* AIR V2.3 — continuous, site-wide motion behind the content. */
+body{isolation:isolate;background:#eef8ff}
+body::before{content:'';position:fixed;inset:-12% -10%;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2338b9ec%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M-200%20520%20C240%20650%20690%20210%201800%20145%22%2F%3E%3Cpath%20d%3D%22M-200%20720%20C420%20800%20740%20390%201800%20325%22%2F%3E%3Cpath%20d%3D%22M-200%20990%20C400%20970%20980%20610%201800%20555%22%2F%3E%3Cpath%20d%3D%22M-200%20260%20C400%20390%20950%20-40%201800%20-85%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.94%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M-200%20516%20C240%20646%20690%20206%201800%20141%22%2F%3E%3Cpath%20d%3D%22M-200%20716%20C420%20796%20740%20386%201800%20321%22%2F%3E%3Cpath%20d%3D%22M-200%20986%20C400%20966%20980%20606%201800%20551%22%2F%3E%3Cpath%20d%3D%22M-200%20256%20C400%20386%20950%20-44%201800%20-89%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat;animation:pb-flight-lines 15s ease-in-out infinite alternate}
+@keyframes pb-flight-lines{from{transform:translate3d(-1.5%,-3%,0) rotate(-1.5deg)}to{transform:translate3d(1.5%,3%,0) rotate(1.5deg)}}
+/* Keep the same global layer visible through each section's original palette. */
+.air-hero{background:radial-gradient(ellipse at 86% 30%,#addffb65,transparent 58%),linear-gradient(135deg,#ffffff48 8%,#edf8ff40 55%,#c2e8ff40)}
+.page-hero,.shared-hero{background:radial-gradient(ellipse at 86% 30%,#c2e8ff55,transparent 58%),linear-gradient(135deg,#ffffff48,#eaf6ff40)}
+.light-section{background:#ffffff42}
+.pale-section{background:#eaf7fc55}
+.dark-section,.consult{background:linear-gradient(135deg,#f9fdff48,#dff2fd55)}
+.calc-teaser{background:#f0faff48}
+.calculator-frame{background:#dfedf555}
+.footer{background:#e8f4fc55}
+/* Replace the old per-hero decorations with the uninterrupted shared layer. */
+.air-orbit,.shared-orbit{display:none}
+@media(max-width:760px){body::before{inset:-10% -30%;animation-duration:19s}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important;transform:none}}
