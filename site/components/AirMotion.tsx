@@ -12,6 +12,7 @@ const targets = [
  '#main .pb-product-layout > *',
  '#main .pb-system-grid > article',
  '#main .pb-model-grid > article',
+ '#main .academy-team-grid > article',
  '#main .calc-teaser > *',
  '#main .consult > *'
 ].join(',');
